@@ -2,140 +2,211 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merry & Mystery | Secret Santa</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #f8f5ed;
-      color: #183c30;
-      font-family: 'Kanit', sans-serif;
-    }
-    .top {
-      background: #123b30;
-      color: #f5e5b8;
-      text-align: center;
-      padding: 52px 20px 65px;
-      border-radius: 0 0 32px 32px;
-      position: relative;
-      overflow: hidden;
-    }
-    .top:after {
-      content: "✦  ❄  ✧  ❄  ✦";
-      display: block;
-      margin-top: 24px;
-      letter-spacing: 12px;
-      opacity: .7;
-    }
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 4px;
-      color: #d8bd7a;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(42px, 12vw, 62px);
-      line-height: 1.1;
-      margin: 18px 0 12px;
-      font-weight: 600;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #e9dfc8;
-      font-weight: 300;
-    }
-    main {
-      width: min(100% - 36px, 480px);
-      margin: -28px auto 40px;
-      position: relative;
-    }
-    .card {
-      background: #fffefa;
-      border: 1px solid #e8dfca;
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 12px 35px #183c3012;
-      text-align: center;
-    }
-    .gift { font-size: 42px; margin-bottom: 10px; }
-    h2 {
-      font-size: 21px;
-      font-weight: 500;
-      margin: 0 0 8px;
-    }
-    p {
-      font-size: 14px;
-      line-height: 1.8;
-      color: #77776d;
-      margin: 0;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin: 22px 0;
-    }
-    .step {
-      background: #f4f0e5;
-      border-radius: 14px;
-      padding: 14px 5px;
-      font-size: 12px;
-      color: #456052;
-    }
-    .step span {
-      display: block;
-      font-size: 22px;
-      margin-bottom: 5px;
-    }
-    .note {
-      border-top: 1px solid #eee7d9;
-      padding-top: 18px;
-      margin-top: 20px;
-      font-size: 12px;
-      color: #8c826d;
-    }
-    footer {
-      text-align: center;
-      font-size: 11px;
-      color: #99917e;
-      padding: 0 20px 28px;
-      letter-spacing: 1px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry & Mystery | Secret Santa</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ed;color:#183c30;font-family:'Kanit',sans-serif}
+header{text-align:center;padding:38px 16px 22px}
+.small{letter-spacing:4px;font-size:11px;color:#a88c4f}
+h1{font-family:'Playfair Display',serif;font-size:38px;margin:12px 0;color:#123b30}
+.sub{color:#817966;font-size:14px}
+main{max-width:480px;margin:auto;padding:12px 20px 40px}
+.card{background:#fffdf8;border:1px solid #e8dfcb;border-radius:20px;padding:24px 20px;margin-bottom:16px;box-shadow:0 8px 25px #183c3010}
+.gift{text-align:center;font-size:42px}
+h2{text-align:center;font-size:20px;margin:8px 0 18px}
+p{font-size:14px;color:#777;margin:8px 0}
+input{width:100%;padding:14px;border:1px solid #d8cfbb;border-radius:10px;font:inherit;margin:7px 0 12px;background:white}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#123b30;color:#fff;font:500 15px 'Kanit';margin:6px 0;cursor:pointer}
+button.gold{background:#b49756;color:#fff}
+button.light{background:#eee8da;color:#183c30}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.status{text-align:center;font-size:13px;white-space:pre-wrap;margin-top:12px;color:#876d37}
+.result{font-family:'Playfair Display',serif;font-size:28px;text-align:center;color:#a88c4f;padding:18px 0}
+footer{text-align:center;padding:22px;font-size:10px;letter-spacing:3px;color:#a88c4f}
+hr{border:0;border-top:1px solid #eee5d5;margin:20px 0}
+</style>
 </head>
 <body>
-  <header class="top">
-    <div class="eyebrow">CHRISTMAS • 2026</div>
-    <h1>Merry &<br>Mystery</h1>
-    <div class="subtitle">A little gift, a lot of happiness.</div>
-  </header>
+<header>
+  <div class="small">CHRISTMAS • 2026</div>
+  <h1>Merry & Mystery</h1>
+  <div class="sub">A little gift, a little mystery, a lot of joy.</div>
+</header>
 
-  <main>
-    <section class="card">
-      <div class="gift">🎁</div>
-      <h2>ยินดีต้อนรับสู่ Secret Santa</h2>
-      <p>
-        เทศกาลแห่งการแบ่งปันกลับมาอีกครั้ง<br>
-        มาร่วมส่งต่อความสุขและเซอร์ไพรส์ให้กัน
-      </p>
+<main>
+  <section class="card">
+    <div class="gift">🎁</div>
+    <h2>ยินดีต้อนรับสู่ Secret Santa</h2>
+    <p style="text-align:center">เข้าสู่ระบบด้วยอีเมลเพื่อร่วมกิจกรรมจับฉลาก</p>
 
-      <div class="steps">
-        <div class="step"><span>✉️</span>ลงทะเบียน</div>
-        <div class="step"><span>🎄</span>จับฉลาก</div>
-        <div class="step"><span>🎁</span>มอบของขวัญ</div>
+    <div id="loginBox">
+      <input id="email" type="email" placeholder="อีเมลของคุณ">
+      <button id="sendOtp">ส่งรหัส OTP</button>
+      <div id="otpBox" class="hidden">
+        <input id="otp" inputmode="numeric" maxlength="6" placeholder="กรอกรหัส OTP 6 หลัก">
+        <button class="gold" id="verifyOtp">ยืนยันรหัส</button>
       </div>
+    </div>
 
-      <p>เตรียมตัวให้พร้อม แล้วมาสนุกไปด้วยกันนะคะ</p>
-      <div class="note">
-        YOUR SECRET GIFT IS WAITING ✨
-      </div>
-    </section>
-  </main>
+    <div id="userBox" class="hidden">
+      <p id="userEmail"></p>
+      <button class="light" id="logout">ออกจากระบบ</button>
+    </div>
+    <div id="message" class="status"></div>
+  </section>
 
-  <footer>MADE WITH LOVE • MERRY & MYSTERY</footer>
+  <section id="memberBox" class="card hidden">
+    <h2>🎄 เข้าร่วมกิจกรรม</h2>
+    <p>กรอกชื่อเล่นที่ต้องการใช้ในกิจกรรม</p>
+    <input id="nickname" maxlength="40" placeholder="ชื่อเล่นของคุณ">
+    <button id="join">ยืนยันเข้าร่วม</button>
+    <hr>
+    <h2>🎁 ผลการจับฉลาก</h2>
+    <button class="gold" id="myResult">ดูชื่อคนที่คุณจับได้</button>
+    <div id="result" class="result"></div>
+  </section>
+
+  <section id="adminBox" class="card hidden">
+    <h2>🔐 Admin Control</h2>
+    <p style="text-align:center">สำหรับผู้ดูแลกิจกรรมเท่านั้น</p>
+    <button id="count" class="light">ตรวจสอบจำนวนผู้เข้าร่วม</button>
+    <div id="countResult" class="result"></div>
+    <button id="closeRegistration" class="gold">ปิดรับสมัคร</button>
+    <button id="draw">เริ่มจับฉลาก</button>
+    <div id="adminMessage" class="status"></div>
+  </section>
+</main>
+
+<footer>MADE WITH LOVE • MERRY & MYSTERY</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://jvijaqwmghiwgkpirjzc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8Df5Nb6aJopibfqKSsBOwg_hwjuVnKm';
+
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const msg = text => $('message').textContent = text;
+const adminMsg = text => $('adminMessage').textContent = text;
+
+async function showUser(session) {
+  const loggedIn = !!session;
+  $('loginBox').classList.toggle('hidden', loggedIn);
+  $('userBox').classList.toggle('hidden', !loggedIn);
+  $('memberBox').classList.toggle('hidden', !loggedIn);
+  $('userEmail').textContent = loggedIn ? session.user.email : '';
+  $('adminBox').classList.add('hidden');
+
+  if (!loggedIn) return;
+
+  const { data, error } = await db.rpc('is_admin');
+  if (!error && data === true) {
+    $('adminBox').classList.remove('hidden');
+  }
+}
+
+$('sendOtp').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) return msg('กรุณากรอกอีเมล');
+
+  msg('กำลังส่งรหัส OTP...');
+  const { error } = await db.auth.signInWithOtp({ email });
+
+  if (error) return msg(error.message);
+  $('otpBox').classList.remove('hidden');
+  msg('ส่งรหัสแล้ว กรุณาตรวจสอบอีเมล');
+};
+
+$('verifyOtp').onclick = async () => {
+  const email = $('email').value.trim();
+  const token = $('otp').value.trim();
+
+  if (!email || token.length !== 6)
+    return msg('กรุณากรอกอีเมลและรหัส OTP 6 หลัก');
+
+  const { data, error } = await db.auth.verifyOtp({
+    email, token, type: 'email'
+  });
+
+  if (error) return msg(error.message);
+  msg('เข้าสู่ระบบสำเร็จ');
+  await showUser(data.session);
+};
+
+$('logout').onclick = async () => {
+  await db.auth.signOut();
+  $('result').textContent = '';
+  $('countResult').textContent = '';
+  msg('ออกจากระบบแล้ว');
+  await showUser(null);
+};
+
+$('join').onclick = async () => {
+  const nickname = $('nickname').value.trim();
+  if (!nickname) return msg('กรุณากรอกชื่อเล่น');
+
+  msg('กำลังลงทะเบียน...');
+  const { error } = await db.rpc('join_event', {
+    p_nickname: nickname
+  });
+
+  if (error) return msg(error.message);
+  msg('ลงทะเบียนเข้าร่วมสำเร็จ 🎉');
+};
+
+$('myResult').onclick = async () => {
+  $('result').textContent = 'กำลังตรวจสอบ...';
+
+  const { data, error } = await db.rpc('get_my_assignment');
+
+  if (error) {
+    $('result').textContent = error.message;
+    return;
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  $('result').textContent = row?.receiver_nickname
+    ? '🎁 ' + row.receiver_nickname
+    : 'ยังไม่มีผลจับฉลาก';
+};
+
+$('count').onclick = async () => {
+  $('countResult').textContent = 'กำลังตรวจสอบ...';
+  const { data, error } = await db.rpc('admin_participant_count');
+
+  $('countResult').textContent = error
+    ? error.message
+    : `${data} คน`;
+};
+
+$('closeRegistration').onclick = async () => {
+  if (!confirm('ยืนยันปิดรับสมัครหรือไม่?')) return;
+
+  const { error } = await db.rpc('admin_close_registration');
+  adminMsg(error ? error.message : 'ปิดรับสมัครแล้ว');
+};
+
+$('draw').onclick = async () => {
+  if (!confirm('ยืนยันเริ่มจับฉลากหรือไม่?')) return;
+
+  adminMsg('กำลังจับฉลาก...');
+  const { error } = await db.rpc('admin_draw');
+  adminMsg(error ? error.message : 'ดำเนินการจับฉลากแล้ว');
+};
+
+const { data: { session } } = await db.auth.getSession();
+await showUser(session);
+
+db.auth.onAuthStateChange((_event, session) => {
+  showUser(session);
+});
+</script>
 </body>
 </html>
